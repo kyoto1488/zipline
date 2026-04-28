@@ -1,0 +1,25 @@
+{
+    "name": "vibe/zipline",
+    "description": "A minimalist, self-hosted URL shortener with SQLite storage and a JSON API.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["url-shortener", "links", "sqlite", "api"],
+    "require": {
+        "php": ">=8.3",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zipline\\": "src/"
+        }
+    },
+    "bin": ["bin/zipline"],
+    "scripts": {
+        "serve": "php -S 127.0.0.1:8080 -t public"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
