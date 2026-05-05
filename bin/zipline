@@ -1,0 +1,37 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Zipline\Database;
+use Zipline\LinkRepository;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+$dbPath     = getenv('ZIPLINE_DB') ?: dirname(__DIR__) . '/zipline.sqlite';
+$repository = new LinkRepository(new Database($dbPath));
+
+$command = $argv[1] ?? 'help';
+
+try {
+    switch ($command) {
+        case 'add':
+            $url  = $argv[2] ?? throw new InvalidArgumentException('Usage: zipline add <url> [code]');
+            $code = $argv[3] ?? null;
+            $link = $repository->create($url, $code);
+            printf("✔ %s  ->  %s\n", $link['code'], $link['target']);
+            break;
+
+        case 'list':
+            foreach ($repository->all() as $row) {
+                printf("%-8s %6d  %s\n", $row['code'], $row['clicks'], $row['target']);
+            }
+            break;
+
+        default:
+            echo "Zipline CLI\n\n  zipline add <url> [code]   Create a short link\n  zipline list               List all links\n";
+    }
+} catch (\Throwable $e) {
+    fwrite(STDERR, '✖ ' . $e->getMessage() . PHP_EOL);
+    exit(1);
+}
